@@ -1,6 +1,8 @@
 "use strict";
 
 const STORAGE_KEY = "game-portfolio-editor-draft-v1";
+// 불러온 portfolio.json 원본 — 입력 칸이 없는 새 칸(대표 · 블록 · 사이트 주소)을 다운로드 때 되살리려고 둔다 (명세 C7)
+const ORIGINAL_KEY = "game-portfolio-editor-original-v1";
 const form = document.getElementById("portfolio-form");
 const projectForms = document.getElementById("project-forms");
 const projectTemplate = document.getElementById("project-template");
@@ -58,6 +60,7 @@ function normalizedForEditor(data) {
 }
 
 function populate(data) {
+  if (data.projects?.[0]?.team) localStorage.setItem(ORIGINAL_KEY, JSON.stringify(data));
   const editorData = data.projects?.[0]?.team ? normalizedForEditor(data) : data;
   const profile = editorData.profile || {};
   ["name", "job", "introduction", "email", "github", "profileImage"].forEach(key => {
@@ -188,7 +191,12 @@ document.getElementById("download-json").addEventListener("click", () => {
   const errors = validate(data);
   if (errors.length) { message.innerHTML = errors.map(error => `• ${escapeHtml(error)}`).join("<br>"); return; }
   message.textContent = "";
-  const json = JSON.stringify(buildPortfolioJson(data), null, 2);
+  const built = buildPortfolioJson(data);
+  let original = {};
+  try { original = JSON.parse(localStorage.getItem(ORIGINAL_KEY) || "{}"); } catch { original = {}; }
+  built.profile = { ...(original.profile || {}), ...built.profile };
+  built.projects = window.PortfolioRender.keepExtraFields(built.projects, original.projects || []);
+  const json = JSON.stringify(built, null, 2);
   const blob = new Blob([json], { type: "application/json;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");

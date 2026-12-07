@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="게임 클라이언트 프로그래머 포트폴리오 PDF">
+  <title>포트폴리오 PDF</title>
+  <link rel="stylesheet" href="css/portfolio.css">
+  <link rel="stylesheet" href="css/pdf.css">
+</head>
+<body class="pdf-body">
+  <div class="pdf-toolbar">
+    <a href="index.html">← 포트폴리오</a>
+    <span>인쇄 화면에서 대상을 ‘PDF로 저장’, 배경 그래픽을 켜 주세요.</span>
+    <button id="save-pdf" type="button">PDF로 저장</button>
+  </div>
+  <main id="pdf-app" aria-live="polite">
+    <section class="loading">포트폴리오 정보를 불러오고 있습니다.</section>
+  </main>
+  <script src="js/render.js" defer></script>
+  <script src="js/pdf.js" defer></script>
+</body>
+</html>

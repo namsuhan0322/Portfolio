@@ -1,0 +1,70 @@
+/*
+ * [역할] 포트폴리오 PDF 쪽(portfolio-pdf.html) 전용 스타일 — A4 가로 한 쪽씩.
+ * [이유] 게임잡에 PDF 를 함께 내기로 함. 사이트와 같은 색 · 같은 그림을 쓰되 쪽 단위로 끊는다 (명세 S2 · C8).
+ */
+@page { size: A4 landscape; margin: 0; }
+.pdf-body { background: #05060a; }
+.pdf-toolbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 24px; background: #171a23; border-bottom: 1px solid var(--line); font-size: .88rem; color: var(--muted); }
+.pdf-toolbar a { text-decoration: none; font-weight: 700; color: var(--text); }
+.pdf-toolbar button { min-height: 38px; padding: 0 16px; border: 0; border-radius: 9px; background: var(--accent); color: #fff; font-weight: 700; cursor: pointer; }
+
+/* 쪽: 화면에서는 쪽을 띄워 쌓고, 인쇄에서는 쪽마다 끊는다 */
+.pdf-page { position: relative; width: 297mm; height: 210mm; margin: 24px auto; padding: 14mm 16mm; overflow: hidden; background: var(--bg); color: var(--text); break-after: page; page-break-after: always; }
+.pdf-page .eyebrow { font-size: 9pt; }
+
+/* 표지 */
+.cover-page { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14mm; align-items: center; }
+.cover-page h1 { margin: 4mm 0; font-size: 40pt; letter-spacing: -.04em; }
+.cover-page .intro { font-size: 11pt; }
+.cover-page .skill-list { justify-content: flex-start; margin: 5mm 0; }
+.cover-page .contact { color: var(--muted); font-size: 10pt; line-height: 1.8; }
+.cover-list { margin: 0; padding: 0; list-style: none; counter-reset: n; display: grid; gap: 4mm; }
+.cover-list li { counter-increment: n; padding: 5mm 6mm; background: var(--surface); border: 1px solid var(--line); border-radius: 4mm; }
+.cover-list li::before { content: counter(n, decimal-leading-zero); color: var(--accent); font-weight: 900; margin-right: 3mm; }
+.cover-list strong { font-size: 13pt; }
+.cover-list span { display: block; margin-top: 1.5mm; color: var(--muted); font-size: 9.5pt; line-height: 1.5; }
+
+/* 프로젝트 소개 쪽 */
+.intro-page { display: grid; grid-template-rows: 72mm 1fr; /* 95 → 82 → 72mm: 인쇄에서 플레이 · 영상 주소 줄이 잘려서 (명세 C18 · C31) */ gap: 6mm; padding: 0 0 12mm; }
+.pdf-cover { width: 100%; height: 72mm; object-fit: cover; }
+.pdf-intro-text { padding: 0 16mm; }
+.pdf-intro-text h2 { margin: 1mm 0 2mm; font-size: 26pt; letter-spacing: -.04em; }
+.pdf-intro-text .tagline { font-size: 11pt; }
+.pdf-page .detail-facts { margin: 4mm 0 3mm; gap: 3mm; }
+.pdf-page .fact { padding: 2.5mm 4mm; font-size: 9.5pt; }
+.pdf-page .ai-note > div { padding: 2.5mm 4mm; }
+.pdf-page .ai-note p { font-size: 9pt; }
+/* 플레이 · 영상 주소 (명세 C18) */
+.pdf-links { display: flex; flex-wrap: wrap; gap: 1mm 6mm; margin: 3mm 0 0; font-size: 8.5pt; }
+.pdf-links a { color: var(--muted); text-decoration: none; }
+.pdf-links b { margin-right: 2mm; color: var(--accent); }
+
+/* 블록 쪽 — 블록 두 개를 좌우로 */
+.page-title { margin: 0 0 4mm; color: var(--muted); font-size: 9pt; font-weight: 700; letter-spacing: .06em; }
+.pdf-blocks { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; }
+.pdf-page .showcase-block { margin-top: 0; }
+.pdf-page .block-head h3 { font-size: 15pt; }
+.pdf-page .block-head p { font-size: 9.5pt; line-height: 1.6; }
+.pdf-page .stats { grid-template-columns: repeat(auto-fit, minmax(40mm, 1fr)); gap: 2.5mm; margin: 3mm 0; }
+.pdf-page .stat { padding: 2.5mm 3.5mm; }
+.pdf-page .ba, .pdf-page .value { font-size: 13pt; }
+.pdf-page .media-grid { gap: 3mm; margin-top: 3mm; }
+.pdf-page .media img { max-height: 92mm; object-fit: cover; border-radius: 3mm; }
+.pdf-page .media-grid.count-2 .media img { max-height: 60mm; }
+.pdf-page .media figcaption { font-size: 8pt; margin-top: 1.5mm; }
+.pdf-page .media.todo .todo-box { padding: 4mm; border-radius: 3mm; }
+.pdf-page .media.todo span { font-size: 8.5pt; }
+
+/* 그 밖의 출시작 쪽 */
+.others-page h2 { margin: 0 0 6mm; font-size: 20pt; }
+.others-page .mini-text p, .others-page li { font-size: 9pt; color: var(--muted); line-height: 1.55; }
+.others-page ul { margin: 0 0 2mm; padding-left: 4mm; }
+.others-page .link { font-size: 8pt; word-break: break-all; }
+
+@media print {
+  .pdf-body { background: none; }
+  .pdf-toolbar { display: none; }
+  .pdf-page { margin: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .feature-card:hover { transform: none; }
+}

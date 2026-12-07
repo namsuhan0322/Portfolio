@@ -5,15 +5,375 @@
     "introduction": "Unity와 C#을 활용해 게임 시스템과 UI를 구현합니다. 버그는 우회하지 않고 원인까지 추적합니다. 플레이어가 재미에만 집중할 수 있는 시스템을 만듭니다.",
     "email": "rnatpakfl@gmail.com",
     "github": "https://github.com/namsuhan0322",
-    "profileImage": "images/profile.jpg",
+    "site": "https://namsuhan0322.github.io/Portfolio/",
+    "profileImage": "images/web/profile.jpg",
     "resume": "resume.html"
   },
-  "skills": ["C#", "Unity", "GitHub", "JSON"],
+  "skills": ["C#", "Unity", "Photon Fusion 2", "GitHub", "JSON", "Claude Code"],
   "projects": [
+    {
+      "id": "last-rites",
+      "title": "Last Rites",
+      "featured": true,
+      "tagline": "거대 보스와의 공방에만 집중한 3D 쿼터뷰 보스 러시 액션. 팀장이자 메인 프로그래머로 스토브에 출시했습니다.",
+      "cover": "images/web/last-rites.jpg",
+      "thumbnail": "images/web/last-rites.jpg",
+      "description": "저희 LastRites 게임은 지루한 잡몹 사냥과 무의미한 파밍을 과감히 덜어내고, 오직 거대 보스와의 숨 막히는 공방에만 집중한  보스 레이드 액션 게임입니다.",
+      "genre": "액션, 보스 러시",
+      "platform": "PC",
+      "period": "2026.01 ~ 2026.06",
+      "team": {
+        "size": 2,
+        "myRole": "팀장 · 기획 · 클라이언트 프로그래밍"
+      },
+      "aiNote": {
+        "me": "출시판(2026.01 ~ 06)의 플레이어 · 무기 · UI · 상점 · 저장 · 로딩 · 빌드를 직접 구현했습니다 (본인 커밋 205개). 출시 뒤 개선에서는 무엇을 고칠지 · 어떤 수치가 맞는지 · 통과 여부를 정했습니다. 12월 UI 개편에서는 시안을 고르고 에디터에서 확인했고, 새 소리는 후보 91칸 중 75개를 골랐습니다.",
+        "ai": "출시 뒤 개선(2026.10 ~ 11)의 코드 작성과 원인 후보 제시, 12월 유니티 6000.6 올리기 · UI 개편 (전투 HUD · 일시정지 · 메인 · 설정) 코드와 소리 후보 제작 — AI 일꾼 파이프라인으로 (Claude Code · 검수는 Codex). 보스 패턴은 팀원이 맡았습니다."
+      },
+      "showcase": [
+        {
+          "title": "Actor & 전투 구조",
+          "text": "OnDeath · OnHPChanged · OnStun 같은 이벤트로 클래스 사이를 느슨하게 잇고, 강인도(Poise)와 무적 시간(I-Frame) 같은 소울라이크 전투 규칙을 설계했습니다.",
+          "media": [
+            { "type": "video", "src": "images/web/lr-combat.mp4", "poster": "images/web/lr-combat.jpg", "caption": "보스를 때려 피해 숫자가 뜨고, 붉은 범위 공격 사이를 빠져나간다" }
+          ]
+        },
+        {
+          "title": "99% 로딩 연출",
+          "text": "씬을 켜는 순간 화면이 멈추는 구간을, 99%까지 천천히 차오르는 연출로 가렸습니다. 이동할 씬에 맞는 팁과 그림을 로딩 화면에 넣습니다.",
+          "media": [
+            { "type": "video", "src": "images/web/lr-loading.mp4", "poster": "images/web/lr-loading.jpg", "caption": "메인 메뉴 → 로딩 화면 (이동할 씬의 팁 문구 · 진행 막대) → 게임 시작" }
+          ]
+        },
+        {
+          "title": "대량 획득 때의 저장 병목",
+          "text": "아이템을 얻을 때마다 바로 저장하던 구조라, 보상을 한꺼번에 받으면 짧은 프레임 안에 디스크 쓰기가 몰렸습니다. 획득 함수에 저장 여부를 넘기게 해, 대량 지급은 끝에 한 번만 저장합니다.",
+          "stats": [
+            { "label": "대량 지급 한 번의 디스크 저장", "before": "7회 이상", "after": "1회" }
+          ]
+        },
+        {
+          "title": "출시 뒤 피드백 고치기 (AI 와 함께)",
+          "text": "'플레이어가 답답하다' · '데미지가 2번 들어간다' · '빌드 용량이 크다' 세 피드백을 조작감 → 공격 판정 → 빌드 용량 순서로 고쳤습니다. 평타 연결 수치 0.4 는 직접 플레이하며 정했습니다.",
+          "stats": [
+            { "label": "빌드 용량", "before": "2.5GB", "after": "703MB" },
+            { "label": "PlayerController", "before": "1,283줄", "after": "571줄" }
+          ],
+          "media": [
+            { "type": "video", "src": "images/web/lr-combo.mp4", "poster": "images/web/lr-combo.jpg", "caption": "스킬과 평타가 끊기지 않고 이어지는 전투" }
+          ]
+        }
+      ],
+      "contributions": [
+        "Action 델리게이트 기반 Actor & 전투 아키텍처 설계",
+        "비동기 씬 로딩 최적화 및 동적 UX 시스템 구현",
+        "파일 I/O 병목 최적화 및 UI 컴포넌트 자동화"
+      ],
+      "problemSolving": [
+        {
+          "problem": "인벤토리에 아이템 및 재화를 획득할 때마다 즉시 세이브를 진행하는 로직으로 인해, 테스트 환경이나 보상 대량 획득 시 짧은 프레임 내에 디스크 쓰기 연산(SaveAllData)이 7번 이상 연속 발생하여 심각한 렉(프레임 드랍) 유발.",
+          "solution": "InventoryManager의 획득 함수에 bool autoSave = true 매개변수를 추가하여 단일 획득과 대량 획득 시의 저장 로직을 분리. 대량 지급 로직에서는 autoSave를 false로 넘기고 모든 처리가 끝난 뒤 마지막에 단 한 번만 디스크에 저장하도록 아키텍처 수정.",
+          "result": "불필요한 반복 File I/O 연산을 100% 제거하여 씬 전환 및 대규모 데이터 처리 시의 병목 현상을 완벽하게 해결함."
+        }
+      ],
+      "links": {
+        "play": "https://store.onstove.com/ko/games/104922",
+        "video": "https://www.youtube.com/watch?v=55jtr3SpkoA",
+        "github": "https://github.com/namsuhan0322/Last-Rites",
+        "document": "documents/last-rites.html"
+      }
+    },
+    {
+      "id": "tika-duel",
+      "title": "틱타 듀얼",
+      "featured": true,
+      "tagline": "주사위를 3 × 3 판에 놓아 줄 점수를 겨루는 1 대 1 대전. 혼자 기획 · 개발 · QA 를 맡았습니다.",
+      "cover": "images/web/tika-duel.jpg",
+      "thumbnail": "images/web/tika-duel.jpg",
+      "description": "주사위를 3 × 3 보드에 놓아 줄 점수를 겨루는 1 대 1 대전 게임입니다. 혼자 만들면서 규칙 문서를 테스트 케이스 157개와 버그 기록 11건으로 옮겼습니다.",
+      "genre": "보드, 대전",
+      "platform": "PC, 웹",
+      "period": "2026.09 ~ 진행 중",
+      "team": {
+        "size": 1,
+        "myRole": "기획, 클라이언트 프로그래밍, QA"
+      },
+      "aiNote": {
+        "me": "게임 계획서 작성, 규칙과 수치 결정, 단계마다 번호 붙은 체크리스트로 직접 테스트, 그림 · 소리 후보 중 선택과 수정 지시. AI 일꾼 파이프라인의 구조와 규칙 (관문 · 다시 시키는 상한 · 사람이 확인하는 지점) 결정.",
+        "ai": "코드 · 테스트 · 문서 작성, 그림은 코드로 생성, 소리는 생성 도구로 후보 제작, 파이프라인 코드 (실행기 · 대시보드) 작성 (Claude Code · 검수는 Codex)."
+      },
+      "showcase": [
+        {
+          "title": "알까기 — 규칙을 판 위에서 다시 정함",
+          "text": "상대의 같은 눈을 쳐내는 '알까기'가 핵심입니다. 계획서의 '같은 눈 전부 제거'를 테스트 판에서 해 보니 맞지 않아, '연속된 같은 눈까지'로 바꾸고 남은 주사위는 가운데로 당겨지게 했습니다.",
+          "media": [
+            { "type": "image", "src": "images/web/tika-flick.jpg", "caption": "알까기 표시 — 날아갈 주사위에 × 가 뜬다" },
+            { "type": "video", "src": "images/web/td-flick.mp4", "poster": "images/web/td-flick.jpg", "caption": "알까기 — 상대 줄의 같은 눈을 쳐내고 '역전' 이 뜬다" }
+          ]
+        },
+        {
+          "title": "AI 상대 4단계",
+          "text": "하 · 중 · 상 · 보스 AI 를 서로 대전시켜, 단계마다 승률 차이가 나는지 숫자로 확인했습니다.",
+          "stats": [
+            { "label": "상 대 중 승률", "value": "83.0%" },
+            { "label": "보스 대 상 승률", "value": "67.2%" }
+          ],
+          "media": [
+            { "type": "image", "src": "images/web/tika-boss.jpg", "caption": "보스 AI 대전" }
+          ]
+        },
+        {
+          "title": "온라인 대전 — '상대 나감'이 안 오던 버그",
+          "text": "한쪽이 나가도 남은 쪽이 '연결 끊김 — 60초 기다림'에 들어갔습니다. 두 쪽 로그를 맞춰 보니 '나감' 메시지가 나가기 전에 연결이 꺼지고 있었고, 보낸 뒤 잠깐 기다렸다가 끄게 고쳤습니다.",
+          "media": [
+            { "type": "image", "src": "images/web/tika-online.jpg", "caption": "한 컴퓨터에서 두 창으로 온라인 대전" }
+          ]
+        },
+        {
+          "title": "테스트로 지킨 규칙",
+          "text": "단계마다 테스트를 먼저 쓰고 구현했습니다. 규칙 문서를 테스트 케이스 157개(자동 78 · 수동 79)와 버그 기록 11건으로 옮기고, 무작위 플레이 2,000판으로 판이 깨지는지 확인했습니다.",
+          "stats": [
+            { "label": "규칙 테스트", "before": "52개", "after": "1,639개" },
+            { "label": "무작위 2,000판의 규칙 위반", "value": "0건" }
+          ],
+          "media": [
+            { "type": "image", "src": "images/web/tika-jira-board.jpg", "caption": "버그 기록을 옮긴 Jira 보드" }
+          ]
+        },
+        {
+          "title": "AI 일꾼 파이프라인으로 만든 영어판",
+          "text": "출시 준비 (크레이지게임즈) 의 영어판 · 웹 설정 · 차례 시간 제한은 직접 만든 AI 일꾼 파이프라인 ('AI 게임 개발 파이프라인' 항목) 으로 만들었습니다. 영어판에서는 관문 2 가 '칭호 Title · Rapid Fire 가 18자로 한도 14자를 넘음', '업적 이름이 한 낱말' 같은 문제를 잡아 일꾼에게 다시 시켰고, 세 번 뒤에도 안 되면 멈추고 저에게 넘어왔습니다. 되풀이된 지적은 틱타 교훈 목록으로 남겼습니다.",
+          "stats": [
+            { "label": "틱타 파이프라인 실행 (~ 12-06)", "value": "63회" },
+            { "label": "틱타 테스트 (최근 19 실행)", "before": "1,346개", "after": "1,639개" }
+          ],
+          "media": [
+            { "type": "image", "src": "images/web/tika-pipeline-gate2.jpg", "caption": "관문 2 가 영어 이름 길이 문제를 잡아 다시 3번 뒤 멈춘 실행 — 까닭이 오른쪽 인스펙터에 남는다" }
+          ]
+        }
+      ],
+      "contributions": [
+        "엔진과 분리한 규칙 코드와 규칙 테스트 1,639개 (테스트를 먼저 쓰고 구현)",
+        "AI 대전 (하 · 중 · 상 · 보스) · 튜토리얼 · 룰북 구현",
+        "Photon Fusion 2 온라인 대전과 웹 빌드 대응 (끊기면 다시 연결해 이어서)",
+        "테스트 케이스 157개 설계 · 실행 (자동 78 · 수동 79), 규칙 TC 자동 실행기 제작",
+        "버그 기록 11건 작성 및 Jira 로 관리"
+      ],
+      "problemSolving": [
+        {
+          "problem": "온라인 경기 중 한쪽이 일부러 나가도 남은 쪽이 곧바로 끝나지 않고 '상대 연결 끊김 — 60초 기다림' 상태로 들어감. 체크리스트 답은 '전부 통과' 였고, 두 쪽 로그를 맞춰 보다가 '상대 나감' 으로 끝난 기록이 없는 것을 찾음.",
+          "solution": "'나감' 메시지를 보내는 일과 연결을 끄는 일이 한 호출 안에서 이어져 메시지가 나가기 전에 연결이 꺼지는 것이 원인. '나감' 을 보낸 뒤 잠깐 기다렸다가 연결을 끄도록 수정.",
+          "result": "exe → 에디터, 에디터 → exe 두 방향 모두 로그가 '상대 나감' 으로 끝나는 것을 확인. 이후 플레이 확인 뒤에는 로그를 답과 맞춰 보는 절차를 둠."
+        }
+      ],
+      "links": {
+        "play": "play/tika-duel/",
+        "video": "",
+        "github": "",
+        "document": "documents/tika-duel.html"
+      }
+    },
+    {
+      "id": "trust-no-one",
+      "title": "Trust No One",
+      "featured": true,
+      "tagline": "시민과 살인마로 나뉘는 3D 멀티플레이 FPS. 7인 팀에 중간 합류해 미션과 기믹을 맡았습니다.",
+      "cover": "images/web/tno-cover.jpg",
+      "thumbnail": "images/web/tno-cover.jpg",
+      "description": "시민과 살인마로 나뉘는 3D 멀티플레이 FPS입니다. 앞 담당자의 미션 코드를 기획서 기준으로 다시 설계해 미션 장치 13종과 암전 · 무중력 기믹을 만들었습니다.",
+      "genre": "멀티플레이 FPS, 마피아",
+      "platform": "PC",
+      "period": "2026.09 ~ 진행 중",
+      "team": {
+        "size": 7,
+        "myRole": "미션 · 기믹 (중간 합류)"
+      },
+      "aiNote": {
+        "me": "다시 만들기로 한 결정 (지우기 전에 영향 범위부터 조사), 단계마다 설계 승인, 에디터에서 체크리스트 확인, 검수한 뒤 직접 커밋.",
+        "ai": "설계안과 코드 초안, 엔진 없이 도는 시나리오 테스트 (Claude Code)."
+      },
+      "showcase": [
+        {
+          "title": "미션 시스템 다시 설계",
+          "text": "개인 미션이 모든 플레이어에게 복제돼 '다른 플레이어는 개인 미션을 확인할 수 없다'는 기획을 어기고 있었습니다. 행동을 이벤트로 보내고 목표가 받아 판정하는 구조로 바꾸고, 개인 미션은 호스트가 주인에게만 보내게 했습니다.",
+          "stats": [
+            { "label": "시나리오 테스트", "before": "46개", "after": "456개" },
+            { "label": "미션 장치", "value": "13종" }
+          ],
+          "media": [
+            { "type": "video", "src": "images/web/tno-mission.mp4", "poster": "images/web/tno-mission.jpg", "caption": "코드 순서 맞추기 미션 — READY → 순서 입력 → SUCCESS" }
+          ]
+        },
+        {
+          "title": "무중력 기믹",
+          "text": "무중력이 시작되면 모두 떠올라 떠다니며 움직이고, 끝나면 바닥으로 돌아옵니다. 그사이 쓰러진 플레이어의 몸도 함께 떠오르게 했습니다.",
+          "media": [
+            { "type": "video", "src": "images/web/tno-zerog.mp4", "poster": "images/web/tno-zerog.jpg", "caption": "5초 경고 뒤 무중력 시작 — 몸이 뒤집히며 떠오른다" },
+            { "type": "video", "src": "images/web/tno-zerog2.mp4", "poster": "images/web/tno-zerog2.jpg", "caption": "다른 플레이어가 무중력 상태로 떠다니는 모습" }
+          ]
+        },
+        {
+          "title": "살인마 전용 암전",
+          "text": "게임 시작 2분 뒤 무작위 시점에 살인마 화면만 10 ~ 15초 어두워집니다. 기획 피드백 '너무 다 가려서 아예 안 보인다'를 받아, 바로 앞까지만 보이도록 고쳤습니다.",
+          "media": [
+            { "type": "video", "src": "images/web/tno-blackout.mp4", "poster": "images/web/tno-blackout.jpg", "caption": "살인마 화면 — 암전 동안 바로 앞만 보이다가 다시 밝아진다" }
+          ]
+        },
+        {
+          "title": "분위기 조명 — 원인을 다시 찾은 일",
+          "text": "바닥에 파란 얼룩이 생겼습니다. 첫 판단(시작 때 찍힌 반사 그림)은 틀렸고, 반사를 끄고 켠 스크린샷으로 '청록 빛 띠가 반사된 것'임을 확인해 반사 프로브를 빼고 회색 반사로 바꿨습니다.",
+          "media": [
+            { "type": "image", "src": "images/web/tno-light-before.jpg", "caption": "조명 손보기 전 (같은 자리)" },
+            { "type": "image", "src": "images/web/tno-light-after.jpg", "caption": "조명 손본 뒤 — 테스트 도구로 찍은 게임 장면" }
+          ]
+        }
+      ],
+      "contributions": [
+        "미션 시스템을 행동 이벤트 구조로 다시 설계, 개인 미션 비공개",
+        "미션 장치 13종 · 무중력 · 암전 기믹 구현",
+        "엔진 없이 도는 시나리오 테스트 456개"
+      ],
+      "problemSolving": [],
+      "links": {
+        "play": "",
+        "video": "",
+        "github": "",
+        "document": ""
+      }
+    },
+    {
+      "id": "game-pipeline",
+      "title": "AI 게임 개발 파이프라인",
+      "featured": true,
+      "tagline": "AI 일꾼 여럿에게 게임 개발 일을 나눠 맡기고, 다른 AI · 자동 검사 · 제가 차례로 확인하게 만든 개인 파이프라인. 틱타 듀얼 · Last Rites · 세줄수비대에 실제로 썼습니다.",
+      "cover": "images/web/tika-pipeline-run.jpg",
+      "thumbnail": "images/web/tika-pipeline-run.jpg",
+      "description": "메인 AI 세션이 일감을 쓰면 기능별 일꾼 AI 가 만들고, 다른 회사 AI (Codex) 의 관문 둘과 엔진 밖 자동 검사, 제 에디터 QA 를 거쳐야 게임에 들어가는 개인 개발 파이프라인입니다.",
+      "genre": "개발 도구, AI 에이전트",
+      "platform": "맥 미니 서버 · 웹 대시보드 · 슬랙",
+      "period": "2026.11 ~ 진행 중",
+      "team": {
+        "size": 1,
+        "myRole": "설계 · 운영 (코드는 AI 와 함께)"
+      },
+      "aiNote": {
+        "me": "O1 ~ O26 단계마다 방향을 정함 — 일꾼 방식, 관문 둘, 다시 시키는 상한, 사람이 확인하는 지점, 대시보드 모양. 단계마다 번호 체크리스트로 직접 확인.",
+        "ai": "실행기 · 대시보드 · 슬랙 플러그인 코드와 테스트 작성 (Claude Code), 관문 · 코드 검토 (Codex)."
+      },
+      "showcase": [
+        {
+          "title": "일 흐름 — 입력과 출력이 정해진 단계",
+          "text": "역할극 'AI 팀' 대신, 일꾼마다 명령 · 끝 코드 · 입력 · 출력 · 실행 기록을 약속 문서로 정했습니다. 메인 세션이 일감을 쓰면 관문 1 → 일꾼 → 자동 검사 → 관문 2 → 작업 가지 → 제 에디터 QA 순서로 지나가고, 한도를 넘으면 멈추고 저에게 넘어옵니다. 일꾼은 게임 복사본에서만 일하고, 통과한 결과만 게임 저장소에 들어갑니다.",
+          "stats": [
+            { "label": "일꾼 · 관문", "value": "14종" },
+            { "label": "쓴 게임", "value": "3개 (유니티 2 · 고도 1)" }
+          ],
+          "media": [
+            { "type": "image", "src": "images/web/pipeline-workflow.jpg", "caption": "워크플로 — 일감 하나가 지나가는 길 (빨간 점선 = 되돌림)" }
+          ]
+        },
+        {
+          "title": "직접 만든 대시보드 — 엔진 에디터처럼",
+          "text": "실행 기록을 게임 엔진 에디터처럼 봅니다. 왼쪽 계층, 가운데 노드 캔버스 (고른 실행의 일 흐름), 아래 콘솔, 오른쪽 지표와 인스펙터. 일꾼이 도는 동안 노드 색이 바뀌고, 실패한 실행은 까닭과 검사 결과를 인스펙터에서 바로 봅니다.",
+          "stats": [
+            { "label": "실행 (11-26 ~ 12-06)", "value": "158회" },
+            { "label": "끝 · 실패 · 멈춤", "value": "95 · 59 · 4" }
+          ],
+          "media": [
+            { "type": "image", "src": "images/web/tika-pipeline-run.jpg", "caption": "노드 보기 — 틱타 영어판 일감: 관문 1 을 다시 쓰며 통과 → 일꾼 5번 시도 → 관문 2 통과 → 넣기 · 합치기 (테스트 1,514 → 1,559)" }
+          ]
+        },
+        {
+          "title": "한 번에 만들지 않고 단계로 쌓기",
+          "text": "틀 → 실행기 → 검사 → 첫 일꾼 → 대시보드 → 첫 실전처럼 단계마다 설계 · 테스트 · 체크리스트를 거쳤습니다. 맥 미니로 옮긴 뒤 슬랙 알림 · Codex 관문 · 고도 엔진 · QA · 아트 · 사운드 · 웹 일꾼을 하나씩 붙였고, 그 사이사이 Last Rites · 틱타 듀얼의 실제 일감을 돌렸습니다.",
+          "stats": [
+            { "label": "파이프라인 단계", "value": "O1 ~ O26" },
+            { "label": "실전 일감 단계", "value": "Last Rites 7 · 틱타 3" }
+          ],
+          "media": [
+            { "type": "image", "src": "images/web/pipeline-map.jpg", "caption": "단계 지도 — 대시보드 안의 로드맵 (초록 = 끝)" }
+          ]
+        },
+        {
+          "title": "관문 · 교훈 · 안전장치",
+          "text": "관문 1 은 코드를 쓰기 전에 계획을 검증하는 자리라, 계획의 절반쯤을 고쳐 오라고 돌려보냅니다. 관문 지적 · 실패가 되풀이되면 교훈 목록에 적어 다음 일감과 관문 1 이 먼저 읽게 했습니다. 사용량 상한 (5시간 50% · 주간 80%), 강제 푸시 · 비밀값 파일 · 유니티 실행을 막는 하네스, 돈이 드는 소리 생성은 견적 뒤 제 승인을 둡니다.",
+          "stats": [
+            { "label": "관문 1 계획 통과율", "value": "49% (33 / 68)" },
+            { "label": "교훈 목록", "value": "29줄 (공통 11 · 틱타 8 · LR 7 · 세줄 3)" }
+          ]
+        }
+      ],
+      "contributions": [
+        "메인 세션 · 일꾼 · 관문 둘 · 자동 검사 · 사람 QA 로 이어지는 흐름 설계",
+        "엔진 에디터 꼴 대시보드 (노드 캔버스 · 콘솔 · 지표 · 인스펙터)",
+        "실패 → 교훈 목록 → 다음 일감으로 되먹이는 고리",
+        "틱타 듀얼 · Last Rites · 세줄수비대 실전 적용"
+      ],
+      "problemSolving": [],
+      "links": {
+        "play": "",
+        "video": "",
+        "github": "",
+        "document": ""
+      }
+    },
+    {
+      "id": "이세계-물고기",
+      "title": "이세계 물고기",
+      "thumbnail": "images/web/isekai-fish.jpg",
+      "description": "지루한 낚시게임에 배틀의 긴장감을 더해 만들게 된 물고기 배틀 게임입니다.",
+      "genre": "시뮬레이션, 전략, 캐주얼",
+      "platform": "PC",
+      "period": "2025.09 ~ 2025.12",
+      "team": {
+        "size": 7,
+        "myRole": "클라이언트 프로그래밍"
+      },
+      "contributions": [
+        "Manager 패턴 기반 핵심 시스템 설계",
+        "낚시 미니게임 컨트롤 로직 구현",
+        "Coroutine 기반 이벤트 제어 시스템 설계",
+        "확률 기반 스폰 및 자동화 파이프라인 구축"
+      ],
+      "problemSolving": [],
+      "links": {
+        "play": "https://store.onstove.com/ko/games/103410",
+        "video": "",
+        "github": "https://github.com/ahyun04/25_2_team",
+        "document": "documents/isekai-fish.html"
+      }
+    },
+    {
+      "id": "sky-glider-robo",
+      "title": "Sky Glider : Robo",
+      "thumbnail": "images/web/sky-glider.jpg",
+      "description": "풍선을 조종해 끝없이 하늘을 올라가는 하드코어 플랫포머 게임입니다.",
+      "genre": "플랫포머, 캐주얼",
+      "platform": "PC",
+      "period": "2025.03 ~ 2025.06",
+      "team": {
+        "size": 7,
+        "myRole": "클라이언트 프로그래밍"
+      },
+      "contributions": [
+        "데이터 파이프라인 및 에디터 툴 개발",
+        "플레이어 커스터마이징 시스템 구현",
+        "인벤토리 및 아이템 상태 관리 시스템 구현",
+        "업적 및 보상 시스템 설계",
+        "플랫포머 기믹 구현"
+      ],
+      "problemSolving": [],
+      "links": {
+        "play": "https://store.onstove.com/ko/games/101523",
+        "video": "",
+        "github": "https://github.com/soeunparkk/MechaFloat_Project",
+        "document": "documents/sky-glider-robo.html"
+      }
+    },
     {
       "id": "farmdiary",
       "title": "FarmDiary",
-      "thumbnail": "images/FarmDiary.png",
+      "thumbnail": "images/web/farmdiary.jpg",
       "description": "\"다른 작업을 하면서도 농장을 키운다!\" 방치형과 클리커 요소를 결합한 독특한 농사 시뮬레이션 게임입니다.",
       "genre": "시뮬레이션, 전략, 캐주얼",
       "platform": "PC",
@@ -40,123 +400,6 @@
         "video": "https://www.youtube.com/watch?v=MuO7iLbqNUI",
         "github": "https://github.com/jinjooyoung/FarmDiary",
         "document": "documents/farmdiary.html"
-      }
-    },
-    {
-      "id": "sky-glider-robo",
-      "title": "Sky Glider : Robo",
-      "thumbnail": "images/Sky-Glider.png",
-      "description": "풍선을 조종해 끝없이 하늘을 올라가는 하드코어 플랫포머 게임입니다.",
-      "genre": "플랫포머, 캐주얼",
-      "platform": "PC",
-      "period": "2025.03 ~ 2025.06",
-      "team": {
-        "size": 7,
-        "myRole": "클라이언트 프로그래밍"
-      },
-      "contributions": [
-        "데이터 파이프라인 및 에디터 툴 개발",
-        "플레이어 커스터마이징 시스템 구현",
-        "인벤토리 및 아이템 상태 관리 시스템 구현",
-        "업적 및 보상 시스템 설계",
-        "플랫포머 기믹 구현"
-      ],
-      "problemSolving": [],
-      "links": {
-        "play": "https://store.onstove.com/ko/games/101523",
-        "video": "",
-        "github": "https://github.com/soeunparkk/MechaFloat_Project",
-        "document": "documents/sky-glider-robo.html"
-      }
-    },
-    {
-      "id": "이세계-물고기",
-      "title": "이세계 물고기",
-      "thumbnail": "images/Fish.png",
-      "description": "지루한 낚시게임에 배틀의 긴장감을 더해 만들게 된 물고기 배틀 게임입니다.",
-      "genre": "시뮬레이션, 전략, 캐주얼",
-      "platform": "PC",
-      "period": "2025.09 ~ 2025.12",
-      "team": {
-        "size": 7,
-        "myRole": "클라이언트 프로그래밍"
-      },
-      "contributions": [
-        "Manager 패턴 기반 핵심 시스템 설계",
-        "낚시 미니게임 컨트롤 로직 구현",
-        "Coroutine 기반 이벤트 제어 시스템 설계",
-        "확률 기반 스폰 및 자동화 파이프라인 구축"
-      ],
-      "problemSolving": [],
-      "links": {
-        "play": "https://store.onstove.com/ko/games/103410",
-        "video": "",
-        "github": "https://github.com/ahyun04/25_2_team",
-        "document": "documents/isekai-fish.html"
-      }
-    },
-    {
-      "id": "last-rites",
-      "title": "Last Rites",
-      "thumbnail": "images/Last-Rites.png",
-      "description": "저희 LastRites 게임은 지루한 잡몹 사냥과 무의미한 파밍을 과감히 덜어내고, 오직 거대 보스와의 숨 막히는 공방에만 집중한  보스 레이드 액션 게임입니다.",
-      "genre": "액션, 전투",
-      "platform": "PC",
-      "period": "2026.01 ~ 2026.06",
-      "team": {
-        "size": 2,
-        "myRole": "기획, 클라이언트 프로그래밍"
-      },
-      "contributions": [
-        "Action 델리게이트 기반 Actor & 전투 아키텍처 설계",
-        "비동기 씬 로딩 최적화 및 동적 UX 시스템 구현",
-        "파일 I/O 병목 최적화 및 UI 컴포넌트 자동화"
-      ],
-      "problemSolving": [
-        {
-          "problem": "인벤토리에 아이템 및 재화를 획득할 때마다 즉시 세이브를 진행하는 로직으로 인해, 테스트 환경이나 보상 대량 획득 시 짧은 프레임 내에 디스크 쓰기 연산(SaveAllData)이 7번 이상 연속 발생하여 심각한 렉(프레임 드랍) 유발.",
-          "solution": "InventoryManager의 획득 함수에 bool autoSave = true 매개변수를 추가하여 단일 획득과 대량 획득 시의 저장 로직을 분리. 대량 지급 로직에서는 autoSave를 false로 넘기고 모든 처리가 끝난 뒤 마지막에 단 한 번만 디스크에 저장하도록 아키텍처 수정.",
-          "result": "불필요한 반복 File I/O 연산을 100% 제거하여 씬 전환 및 대규모 데이터 처리 시의 병목 현상을 완벽하게 해결함."
-        }
-      ],
-      "links": {
-        "play": "https://store.onstove.com/ko/games/104922",
-        "video": "https://www.youtube.com/watch?v=55jtr3SpkoA",
-        "github": "https://github.com/namsuhan0322/Last-Rites",
-        "document": "documents/last-rites.html"
-      }
-    },
-    {
-      "id": "tika-duel",
-      "title": "틱타 듀얼",
-      "thumbnail": "images/tika-duel.png",
-      "description": "주사위를 3 × 3 보드에 놓아 줄 점수를 겨루는 1 대 1 대전 게임입니다. 혼자 만들면서 규칙 문서를 테스트 케이스 157개와 버그 기록 11건으로 옮겼습니다.",
-      "genre": "보드, 대전",
-      "platform": "PC, 웹",
-      "period": "2026.09 ~ 진행 중",
-      "team": {
-        "size": 1,
-        "myRole": "기획, 클라이언트 프로그래밍, QA"
-      },
-      "contributions": [
-        "엔진과 분리한 규칙 코드와 규칙 테스트 1,287개 (테스트를 먼저 쓰고 구현)",
-        "AI 대전 (하 · 중 · 상 · 보스) · 튜토리얼 · 룰북 구현",
-        "Photon Fusion 2 온라인 대전과 웹 빌드 대응 (끊기면 다시 연결해 이어서)",
-        "테스트 케이스 157개 설계 · 실행 (자동 78 · 수동 79), 규칙 TC 자동 실행기 제작",
-        "버그 기록 11건 작성 및 Jira 로 관리"
-      ],
-      "problemSolving": [
-        {
-          "problem": "온라인 경기 중 한쪽이 일부러 나가도 남은 쪽이 곧바로 끝나지 않고 '상대 연결 끊김 — 60초 기다림' 상태로 들어감. 체크리스트 답은 '전부 통과' 였고, 두 쪽 로그를 맞춰 보다가 '상대 나감' 으로 끝난 기록이 없는 것을 찾음.",
-          "solution": "'나감' 메시지를 보내는 일과 연결을 끄는 일이 한 호출 안에서 이어져 메시지가 나가기 전에 연결이 꺼지는 것이 원인. '나감' 을 보낸 뒤 잠깐 기다렸다가 연결을 끄도록 수정.",
-          "result": "exe → 에디터, 에디터 → exe 두 방향 모두 로그가 '상대 나감' 으로 끝나는 것을 확인. 이후 플레이 확인 뒤에는 로그를 답과 맞춰 보는 절차를 둠."
-        }
-      ],
-      "links": {
-        "play": "",
-        "video": "",
-        "github": "",
-        "document": "documents/tika-duel.html"
       }
     }
   ]
