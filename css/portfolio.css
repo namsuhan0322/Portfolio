@@ -116,6 +116,10 @@ footer { padding: 34px 24px; text-align: center; background: #0a0c10; color: var
 .block-no { flex: none; color: var(--accent); font-weight: 900; font-size: 1.1rem; padding-top: 4px; }
 .block-head h3 { margin: 0 0 6px; font-size: 1.5rem; letter-spacing: -.03em; }
 .block-head p { margin: 0; color: var(--muted); line-height: 1.7; }
+/* 번호 목록 칸 (명세 C34) — 블록 번호 (01) 아래에 맞춰 들여 씀 */
+.block-steps { margin: 14px 0 0; padding-left: 74px; color: var(--muted); line-height: 1.7; }
+.block-steps li { margin: 4px 0; padding-left: 4px; }
+.block-steps li::marker { color: var(--text); font-weight: 700; }
 .media-grid { display: grid; gap: 12px; margin-top: 16px; }
 .media-grid.count-2 { grid-template-columns: 1fr 1fr; }
 .media { margin: 0; }

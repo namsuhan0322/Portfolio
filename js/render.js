@@ -66,6 +66,12 @@
       : `<div class="stat"><small>${escapeHtml(s.label)}</small><div class="value">${escapeHtml(s.value)}</div></div>`).join("")}</div>`;
   }
 
+  // 번호 목록 칸 (명세 C34) — steps 가 없는 블록은 빈 글자라 옛 화면 그대로
+  function stepsHtml(steps = []) {
+    if (!steps.length) return "";
+    return `<ol class="block-steps">${steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol>`;
+  }
+
   function blockHtml(block, index, print = false) {
     const media = block.media || [];
     return `
@@ -74,6 +80,7 @@
           <span class="block-no">${String(index + 1).padStart(2, "0")}</span>
           <div><h3>${escapeHtml(block.title)}</h3><p>${escapeHtml(block.text)}</p></div>
         </div>
+        ${stepsHtml(block.steps)}
         ${statsHtml(block.stats)}
         ${media.length ? `<div class="media-grid count-${Math.min(media.length, 2)}">${media.map(m => mediaHtml(m, print)).join("")}</div>` : ""}
       </section>`;

@@ -45,6 +45,8 @@
 .pdf-page .showcase-block { margin-top: 0; }
 .pdf-page .block-head h3 { font-size: 15pt; }
 .pdf-page .block-head p { font-size: 9.5pt; line-height: 1.6; }
+.pdf-page .block-steps { margin-top: 2.5mm; padding-left: 5mm; font-size: 8.5pt; line-height: 1.5; }
+.pdf-page .block-steps li { margin: 1.2mm 0; }
 .pdf-page .stats { grid-template-columns: repeat(auto-fit, minmax(40mm, 1fr)); gap: 2.5mm; margin: 3mm 0; }
 .pdf-page .stat { padding: 2.5mm 3.5mm; }
 .pdf-page .ba, .pdf-page .value { font-size: 13pt; }
