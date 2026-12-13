@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="남수한 게임 기획 포트폴리오 — 시스템 · 밸런스 기획">
+  <title>남수한 기획 포트폴리오</title>
+  <link rel="stylesheet" href="css/portfolio.css">
+  <link rel="stylesheet" href="css/planner.css">
+</head>
+<!--
+  [역할] 기획 직군 지원용 첫 화면 (프로그래머판 index.html 과 같은 자료를 기획 관점으로 다시 배치).
+  [이유] index.html 은 data/portfolio.json 으로 그리는 프로그래머판이라 그대로 두고, 기획판은 문장 · 순서가 달라 정적 HTML 로 따로 둔다 (Claude 제안).
+  [근거] 2026-12-13 기획판 시안 — 사용자 "응, 만들어 줘". 숫자는 모두 portfolio.json · game-pipeline Docs/로드맵.md (O30 · O32 · O33) 에 있는 값만 씀.
+-->
+<body>
+  <header class="site-header">
+    <a class="brand" href="planner.html">남수한 · PORTFOLIO</a>
+    <nav aria-label="주요 메뉴">
+      <a href="#cases">기획 사례</a>
+      <a href="#ai-plan">기획 과정</a>
+      <a href="#docs">기획 문서</a>
+      <a href="#contact">연락처</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">게임 기획자 · 시스템 · 밸런스</p>
+        <h1>직접 만들어 보고,<br>숫자로 검증하는 기획.</h1>
+        <p class="intro">규칙을 정하고, 판 위에서 직접 굴려 보고, 승률과 테스트로 확인합니다. 시제품을 혼자 만들 수 있어 기획 의도를 말이 아니라 플레이로 보여 줍니다.</p>
+        <div class="actions">
+          <a class="button primary" href="#cases">대표 기획 사례</a>
+          <a class="button" href="#docs">기획서 모음</a>
+          <a class="button" href="resume.html">이력서</a>
+          <a class="button" href="play/tika-duel/">틱타 듀얼 바로 플레이</a>
+        </div>
+      </div>
+      <aside class="profile-card">
+        <img src="images/web/profile.jpg" alt="남수한 프로필 사진">
+        <h2>남수한</h2>
+        <p>게임 기획자 (시스템 · 밸런스)</p>
+        <div class="skill-list">
+          <span class="tag">규칙 설계</span>
+          <span class="tag">수치 밸런스</span>
+          <span class="tag">플레이테스트</span>
+          <span class="tag">QA · Jira</span>
+          <span class="tag sub">Unity 시제품</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" id="cases">
+      <div class="section-heading">
+        <h2>대표 기획 사례</h2>
+        <p>사례마다 의도 → 문제 → 결정 → 검증 순서로 씁니다.</p>
+      </div>
+
+      <article class="case-card">
+        <img src="images/web/tika-flick.jpg" alt="알까기 — 상대 줄의 같은 눈을 쳐내고 '역전'이 뜨는 장면">
+        <div class="case-text">
+          <p class="project-meta">틱타 듀얼 · 1인 · 기획 · 개발 · QA</p>
+          <h3>'알까기' 규칙을 판 위에서 다시 정하다</h3>
+          <ul class="case-steps">
+            <li class="intent"><small>① 의도</small>상대의 같은 눈을 '전부' 쳐내 역전의 순간을 만든다</li>
+            <li class="problem"><small>② 문제</small>테스트 판에서 굴려 보니 의도와 맞지 않았다</li>
+            <li class="decision"><small>③ 결정</small>'연속된 같은 눈까지'만 제거, 남은 주사위는 가운데로</li>
+            <li class="verify"><small>④ 검증</small>무작위 2,000판 규칙 위반 0건</li>
+          </ul>
+          <a class="text-link" href="project.html?id=tika-duel">규칙 문서와 바뀐 과정 보기 →</a>
+        </div>
+      </article>
+
+      <div class="case-grid">
+        <article class="case-mini">
+          <img src="images/web/tika-boss.jpg" alt="보스 AI 대전 화면">
+          <div class="mini-text">
+            <p class="project-meta">틱타 듀얼 · 난이도 설계</p>
+            <h3>AI 4단계, 단계마다 승률 차이를 숫자로</h3>
+            <div class="stats">
+              <div class="stat"><small>상 대 중 승률</small><span class="value">83.0%</span></div>
+              <div class="stat"><small>보스 대 상 승률</small><span class="value">67.2%</span></div>
+            </div>
+          </div>
+        </article>
+        <article class="case-mini">
+          <img src="images/web/lr-combo.jpg" alt="평타와 스킬이 끊기지 않고 이어지는 전투">
+          <div class="mini-text">
+            <p class="project-meta">Last Rites · 팀장 · 기획 · 스토브 출시</p>
+            <h3>출시 뒤 피드백 3개, 고칠 순서를 정하다</h3>
+            <p>조작감 → 공격 판정 → 빌드 용량. 평타 연결 수치 <strong>0.4</strong>는 직접 플레이하며 정했습니다.</p>
+            <a class="text-link" href="project.html?id=last-rites">자세히 보기 →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="ai-plan">
+      <div class="section-heading">
+        <h2>AI 에이전트와 하는 기획 과정</h2>
+        <p>직접 만든 파이프라인 · 예시 보드: paidinfull / 첫 기획</p>
+      </div>
+      <div class="flow-media">
+        <figure class="media">
+          <img src="images/web/plan-board.png" alt="대시보드 기획 탭 — 노드 20개와 선 18개로 조립한 기획 보드">
+          <figcaption>① 기획 노드 보드 — 장르 · 플레이 방식 · 화면 · 규칙 · 자원 · 콘텐츠 노드 20개를 흐름선 · 쓰임선 18개로 잇습니다.</figcaption>
+        </figure>
+        <figure class="media">
+          <img src="images/web/plan-doc.png" alt="기획서 일꾼이 쓴 기획서 — 줄마다 어느 노드에서 왔는지 표시">
+          <figcaption>② 기획서 일꾼이 쓴 일곱 장 기획서 — 줄 끝 (n3) = 어느 노드에서 왔는지 · 줄 앞 [제안] = AI가 채운 것.</figcaption>
+        </figure>
+      </div>
+      <ol class="flow-steps">
+        <li class="mine"><small>1 · 제가</small>노드를 끌어 놓고 이어 기획 보드를 조립</li>
+        <li><small>2 · 기획서 일꾼</small>보드를 읽고 기획서 초안, 모르는 것은 열린 질문으로</li>
+        <li><small>3 · 관문</small>다른 AI가 보드와 기획서를 대조해 어긋나면 다시</li>
+        <li class="mine"><small>4 · 제가</small>읽고 "넣어" — 그 뒤 플밍 일감 초안으로</li>
+        <li><small>5 · 보드에 표시</small>노드마다 일감 → 관문 → 일꾼 → 합침 진행이 보임</li>
+      </ol>
+      <p class="card-actions" style="margin-top: 18px"><a class="text-link" href="project.html?id=game-pipeline">AI 게임 개발 파이프라인 자세히 보기 →</a></p>
+    </section>
+
+    <section class="section" id="docs">
+      <div class="section-heading">
+        <h2>기획 문서</h2>
+        <p>규칙 문서를 테스트와 버그 기록으로 이어 관리합니다.</p>
+      </div>
+      <div class="doc-grid">
+        <a class="doc-card" href="documents/tika-duel.html">
+          <img src="images/web/tika-rulebook.jpg" alt="틱타 듀얼 규칙 문서">
+          <h3>틱타 듀얼 규칙 문서 →</h3>
+          <p>규칙 문서를 테스트 케이스 157개(자동 78 · 수동 79)로 옮겼습니다.</p>
+        </a>
+        <a class="doc-card" href="documents/tika-duel-tc.xlsx">
+          <img src="images/web/tika-jira-board.jpg" alt="버그 기록을 옮긴 Jira 보드">
+          <h3>QA · 버그 관리 →</h3>
+          <p>버그 기록 11건을 Jira 보드로 관리했습니다. 테스트 케이스 표를 내려받을 수 있습니다.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <p>남수한 · rnatpakfl@gmail.com · <a href="https://github.com/namsuhan0322">GitHub</a> · <a href="index.html">프로그래머 포트폴리오</a></p>
+  </footer>
+</body>
+</html>
